@@ -28,7 +28,14 @@
             </nav>
             <div class="mast-actions">
                 @auth
-                    <a class="btn enter" href="{{ route('account') }}"><x-ui.icon name="user" :size="18"/>Личный кабинет</a>
+                    @if(request()->routeIs('account', 'devices'))
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <x-ui.button variant="secondary" type="submit" class="enter" icon="log-out">Выйти</x-ui.button>
+                        </form>
+                    @else
+                        <a class="btn enter" href="{{ route('account') }}"><x-ui.icon name="user" :size="18"/>Личный кабинет</a>
+                    @endif
                 @else
                     <a class="btn enter" @if($landing) @click.prevent="$dispatch('open-auth','login')" @endif href="{{ route('home', ['auth'=>'login']) }}"><x-ui.icon name="user" :size="18"/>Войти</a>
                 @endauth
