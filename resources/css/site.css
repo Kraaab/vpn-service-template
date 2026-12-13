@@ -152,20 +152,6 @@
 .website section[id] {
     scroll-margin-top: 40px;
 }
-.benefits {
-    margin-top: -55px;
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-.benefits article {
-    background: linear-gradient(122deg, #171e24ef, #12171efc);
-    border: 1px solid #ffffff1a;
-    border-radius: 20px;
-    padding: clamp(22px, 2.2vw, 34px);
-    backdrop-filter: blur(18px);
-}
 .tile-icon {
     background: var(--tint);
     display: grid;
@@ -175,13 +161,11 @@
     color: var(--accent);
     border-radius: 14px;
 }
-.benefits h2,
 .steps h3 {
     font-size: clamp(20px, 1.55vw, 24px);
     margin: 22px 0 11px;
     letter-spacing: -0.03em;
 }
-.benefits p,
 .steps p,
 .questions p,
 .closing p {
@@ -410,16 +394,6 @@
     .launch p {
         max-width: 400px;
     }
-    .benefits {
-        gap: 12px;
-    }
-    .benefits article {
-        padding: 19px;
-    }
-    .benefits h2 {
-        font-size: 18px;
-    }
-    .benefits p,
     .steps p {
         font-size: 14px;
     }
@@ -501,18 +475,8 @@
     .learn {
         font-size: 13px;
     }
-    .benefits,
     .site-section {
         grid-template-columns: 1fr;
-    }
-    .benefits {
-        margin-top: -20px;
-    }
-    .benefits article {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        column-gap: 15px;
-        padding: 22px 18px;
     }
     .tile-icon {
         grid-row: span 2;
@@ -522,10 +486,6 @@
     }
     .tile-icon svg {
         width: 22px;
-    }
-    .benefits h2 {
-        margin-top: 0;
-        margin-bottom: 7px;
     }
     .site-section {
         gap: 32px;

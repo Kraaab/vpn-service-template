@@ -2,6 +2,7 @@
 @import '@fontsource-variable/manrope';
 @import './components.css';
 @import './site.css';
+@import './stories.css';
 
 @theme {
     --font-sans: 'Manrope Variable', sans-serif;

@@ -10,15 +10,7 @@
         </div>
     </section>
     <div class="wrap">
-        <section id="benefits" aria-label="Преимущества" class="benefits">
-            @foreach(config('product.benefits') as [$icon, $title, $description])
-                <article>
-                    <div class="tile-icon"><x-ui.icon :name="$icon" :size="26"/></div>
-                    <h2>{{ $title }}</h2>
-                    <p>{{ $description }}</p>
-                </article>
-            @endforeach
-        </section>
+        <x-benefits/>
 
         <section class="site-section walkthrough" id="how">
             <div>
