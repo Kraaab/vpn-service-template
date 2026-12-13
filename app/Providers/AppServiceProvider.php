@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\User;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Mail\Events\MessageSent;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -23,6 +24,17 @@ class AppServiceProvider extends ServiceProvider
                 'action' => 'Подтвердить адрес',
                 'url' => $url,
                 'minutes' => config('auth.verification.expire', 60),
+                'email' => $user->email,
+            ]));
+
+        ResetPassword::toMailUsing(fn (User $user, string $token): MailMessage => (new MailMessage)
+            ->subject('Смена пароля · '.config('brand.name'))
+            ->view('emails.access', [
+                'title' => 'Смена пароля',
+                'description' => 'Вы запросили ссылку для восстановления доступа к аккаунту. Задайте новый пароль по кнопке ниже.',
+                'action' => 'Задать новый пароль',
+                'url' => route('password.reset', ['token' => $token, 'email' => $user->email]),
+                'minutes' => config('auth.passwords.users.expire'),
                 'email' => $user->email,
             ]));
 

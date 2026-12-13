@@ -26,6 +26,11 @@ class CredentialsRequest extends FormRequest
             $rules['password'] = ['required', 'string', 'min:8', 'max:72'];
         }
 
+        if ($this->routeIs('password.update')) {
+            unset($rules['email']);
+            $rules['password_confirmation'] = ['required', 'string', 'same:password'];
+        }
+
         return $rules;
     }
 
@@ -35,6 +40,7 @@ class CredentialsRequest extends FormRequest
         return [
             'email.unique' => 'Этот адрес уже зарегистрирован. Войдите в аккаунт.',
             'email.*' => 'Укажите корректный адрес почты.',
+            'password_confirmation.*' => 'Пароли не совпадают.',
             'password.*' => 'Введите пароль от 8 до 72 символов.',
         ];
     }

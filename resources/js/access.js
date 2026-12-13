@@ -3,8 +3,33 @@ export default () => ({
     errors: {},
     sending: false,
     email: '',
-    titles: { verify:'Проверьте почту', expired:'Ссылка устарела', resent:'Проверьте почту', login: 'Вход', register: 'Регистрация' },
-    actions: { verify:'Отправить ещё раз', expired:'Запросить ссылку', resent:'Отправить ещё раз', login: 'Войти', register: 'Создать аккаунт' },
+    get needsPassword() {
+        return ['login', 'register', 'reset'].includes(this.mode);
+    },
+    titles: {
+        forgot: 'Восстановление пароля',
+        sent: 'Проверьте почту',
+        reset: 'Новый пароль',
+        invalid: 'Ссылка устарела',
+        done: 'Пароль изменён',
+        verify: 'Проверьте почту',
+        expired: 'Ссылка устарела',
+        resent: 'Проверьте почту',
+        login: 'Вход',
+        register: 'Регистрация',
+    },
+    actions: {
+        forgot: 'Отправить ссылку',
+        sent: 'Отправить ещё раз',
+        reset: 'Сохранить пароль',
+        invalid: 'Запросить ссылку',
+        done: 'Войти',
+        verify: 'Отправить ещё раз',
+        expired: 'Запросить ссылку',
+        resent: 'Отправить ещё раз',
+        login: 'Войти',
+        register: 'Создать аккаунт',
+    },
     init() {
         const mode = this.$el.dataset.initial;
         if (Object.hasOwn(this.titles, mode)) {
@@ -31,6 +56,8 @@ export default () => ({
     },
     async send() {
         if (this.sending) return;
+        if (this.mode === 'done') return this.change('login');
+        if (this.mode === 'invalid') return this.change('forgot');
         this.errors = {};
         const form = this.$refs.form;
         const data = new FormData(form);

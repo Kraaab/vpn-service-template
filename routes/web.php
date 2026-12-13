@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KitController;
+use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\VerificationController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,3 +34,7 @@ Route::middleware('auth')->group(function (): void {
         Route::view('/account/devices', 'account')->name('devices');
     });
 });
+
+Route::post('/forgot-password', [PasswordController::class, 'send'])->middleware('throttle:5,1,forgot')->name('password.email');
+Route::get('/reset-password/{token}', [PasswordController::class, 'open'])->middleware('throttle:10,1,open')->name('password.reset');
+Route::post('/reset-password', [PasswordController::class, 'update'])->middleware('throttle:5,1,reset')->name('password.update');
