@@ -1,12 +1,18 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DownloadController;
 use App\Http\Controllers\KitController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\VerificationController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
+
+Route::get('/download/{platform}', [DownloadController::class, 'show'])
+    ->whereIn('platform', array_keys(config('downloads')))->name('download.show');
+Route::get('/download/{platform}/file', [DownloadController::class, 'file'])
+    ->whereIn('platform', array_keys(config('downloads')))->name('download.file');
 
 if (app()->environment('local', 'testing')) {
     Route::get('/ui-kit/{section?}', KitController::class)->name('kit');

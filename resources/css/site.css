@@ -47,7 +47,7 @@
 .learn,
 .platforms,
 .platforms ul,
-.platforms li,
+.platforms li a,
 .closing,
 .location {
     display: flex;
@@ -285,16 +285,49 @@
     font-size: clamp(26px, 2.2vw, 34px);
 }
 .platforms ul {
-    gap: clamp(22px, 3.8vw, 64px);
+    gap: 12px;
     flex-wrap: wrap;
 }
-.platforms li {
-    gap: 12px;
-    font-size: 18px;
+.platforms li a {
+    gap: 10px;
+    font-size: 16px;
     font-weight: 680;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid var(--stroke);
+    background: var(--surface);
 }
-.platforms svg {
+.platforms svg:last-child {
     color: var(--accent);
+    margin-left: auto;
+    transition: transform .3s;
+}
+.platforms a:is(:hover, :focus-visible) {
+    background: var(--tint);
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+.platforms a:is(:hover, :focus-visible) svg:last-child { transform: translate(3px, -3px); }
+.platforms a:active { transform: scale(.96); }
+.downloads { padding-top: 40px; }
+.download-hero {
+    background: linear-gradient(90deg, #08131d 2%, #06111ac9 44%, #06111a11), var(--landscape) center/cover;
+    padding: clamp(32px, 6vw, 90px);
+    border-radius: 20px;
+    margin: 32px 0 64px;
+}
+.download-hero > svg { width: 52px; height: 52px; color: var(--accent); }
+.download-hero h1 { font-size: clamp(32px, 4vw, 60px); letter-spacing: -.05em; margin: 24px 0 12px; }
+.download-hero p { color: #d3dae2; max-width: 425px; font-size: 17px; }
+.download-hero a { margin-top: 32px; min-height: 52px; }
+.download-hero a:hover { transform: translateY(-3px); background: #89f4d6; }
+@media (max-width: 1100px) {
+    .platforms { flex-direction: column; }
+}
+@media (max-width: 720px) {
+    .download-hero { padding: 30px 18px; background-position: left; }
+    .download-hero a { font-size: 14px; padding-inline: 12px; }
+    .platforms li a { padding: 14px 8px; gap: 6px; font-size: 14px; }
 }
 .questions {
     grid-template-columns: 0.65fr 1fr;

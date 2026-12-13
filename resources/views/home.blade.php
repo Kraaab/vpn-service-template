@@ -33,12 +33,7 @@
             </div>
         </section>
 
-        <section class="platforms" id="devices">
-            <h2>На ваших устройствах</h2>
-            <ul>@foreach(config('product.platforms') as [$icon, $label])
-                <li><x-ui.icon :name="$icon" :size="25"/>{{ $label }}</li>
-            @endforeach</ul>
-        </section>
+        <x-platforms/>
 
         <section class="site-section questions" id="faq">
             <h2>Частые вопросы</h2>
