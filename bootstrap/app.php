@@ -12,7 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->web(append: ['auth.session']);
+        $middleware->redirectGuestsTo(fn (): string => route('home', ['auth' => 'login']));
+        $middleware->redirectUsersTo(fn (): string => route('account'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

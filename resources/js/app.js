@@ -51,6 +51,7 @@ import {
     X,
     Zap,
 } from 'lucide';
+import access from './access';
 import authDemo from './auth-demo';
 import drawAurora from './aurora';
 
@@ -177,6 +178,7 @@ Alpine.data('catalog', () => ({
         }
     },
 }));
+Alpine.data('access', access);
 Alpine.start();
 
 const canvas = document.querySelector('.hero canvas');

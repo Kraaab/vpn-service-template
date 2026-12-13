@@ -28,9 +28,9 @@
             </nav>
             <div class="mast-actions">
                 @auth
-                    <a class="btn enter" href="{{ url('/account') }}"><x-ui.icon name="user" :size="18"/>Личный кабинет</a>
+                    <a class="btn enter" href="{{ route('account') }}"><x-ui.icon name="user" :size="18"/>Личный кабинет</a>
                 @else
-                    <a class="btn enter" href="{{ route('home', ['auth'=>'login']) }}"><x-ui.icon name="user" :size="18"/>Войти</a>
+                    <a class="btn enter" @if($landing) @click.prevent="$dispatch('open-auth','login')" @endif href="{{ route('home', ['auth'=>'login']) }}"><x-ui.icon name="user" :size="18"/>Войти</a>
                 @endauth
                 <button class="menu-toggle icon-btn" aria-controls="primary" :aria-expanded="menu" aria-label="Меню" @click="menu = !menu">
                     <span x-show="!menu"><x-ui.icon name="menu" :size="24"/></span>
@@ -41,5 +41,8 @@
     </header>
     <main id="content">{{ $slot }}</main>
     <x-footer/>
+    @if($landing)
+        @include('auth')
+    @endif
 </body>
 </html>

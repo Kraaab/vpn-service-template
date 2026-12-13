@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KitController;
 use Illuminate\Support\Facades\Route;
 
@@ -12,3 +13,14 @@ if (app()->environment('local', 'testing')) {
 foreach (config('documents') as $slug => $document) {
     Route::view('/'.$slug, 'document', ['document' => $document])->name('documents.'.$slug);
 }
+
+Route::middleware('guest')->group(function (): void {
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1,login')->name('login');
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1,register')->name('register');
+});
+
+Route::middleware('auth')->group(function (): void {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::view('/account', 'account')->name('account');
+    Route::view('/account/devices', 'account')->name('devices');
+});
