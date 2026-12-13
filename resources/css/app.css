@@ -1,6 +1,104 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/manrope';
+@import './components.css';
+@import './kit.css';
 
 @theme {
     --font-sans: 'Manrope Variable', sans-serif;
+}
+
+:root {
+    color-scheme: dark;
+    --canvas: #0c0f13;
+    --surface: #14181e;
+    --raised: #1c212a;
+    --stroke: #282e37;
+    --quiet: #737e90;
+    --muted: #a1abbb;
+    --ink: #f3f6fb;
+    --brand: #56efc4;
+    --accent: var(--brand);
+    --on-accent: #09241d;
+    --blue: #60a5ff;
+    --purple: #aa8aff;
+    --amber: #ffbf57;
+    --danger: #ff727e;
+    --tint: color-mix(in srgb, var(--accent) 10%, transparent);
+    --radius: 10px;
+    --panel-radius: 17px;
+    --shadow: 0 24px 80px #0005;
+}
+:root[data-light] {
+    color-scheme: light;
+    --canvas: #f4f6fa;
+    --surface: #ffffff;
+    --raised: #edf0f5;
+    --stroke: #dce1ea;
+    --quiet: #687486;
+    --muted: #535f73;
+    --ink: #101923;
+    --accent: #00775e;
+    --on-accent: #ffffff;
+    --blue: #2264b7;
+    --purple: #7440cb;
+    --amber: #995600;
+    --danger: #bb253c;
+}
+[x-cloak] {
+    display: none !important;
+}
+body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+}
+button:not(:disabled),
+summary {
+    cursor: pointer;
+}
+button,
+a {
+    transition:
+        color 0.16s,
+        background-color 0.16s,
+        border-color 0.16s,
+        transform 0.16s;
+}
+:focus-visible,
+.focused {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+svg {
+    flex-shrink: 0;
+}
+p,
+small {
+    color: var(--muted);
+}
+h1,
+h2,
+h3 {
+    letter-spacing: -0.025em;
+    font-weight: 730;
+    line-height: 1.25;
+}
+h1 {
+    font-size: clamp(32px, 3vw, 42px);
+}
+h2 {
+    font-size: 24px;
+}
+h3 {
+    font-size: 18px;
+}
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
