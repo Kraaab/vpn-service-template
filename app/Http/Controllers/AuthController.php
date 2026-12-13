@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CredentialsRequest;
 use App\Models\User;
+use App\Services\AuthenticatedSession;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -38,10 +39,7 @@ class AuthController extends Controller
 
     private function signedIn(Request $request): JsonResponse
     {
-        $request->session()->regenerate();
-        $request->session()->put('password_hash_web', Auth::guard()->hashPasswordForCookie($request->user()->getAuthPassword()));
-
-        return response()->json(['redirect' => redirect()->intended(route('account'))->getTargetUrl()]);
+        return response()->json(['redirect' => AuthenticatedSession::finish($request)->getTargetUrl()]);
     }
 
     public function logout(Request $request): RedirectResponse

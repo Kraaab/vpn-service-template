@@ -13,6 +13,9 @@
 <div x-data="access" data-initial="{{ $initial }}" @open-auth.window="open($event.detail)">
     <x-ui.dialog x-ref="dialog" aria-labelledby="access-title" @close="close()">
         <h2 id="access-title" x-text="titles[mode]"></h2>
+        @guest
+            <x-social/>
+        @endguest
         <form x-ref="form" method="post" :action="(@js($endpoints))[mode] || null" @submit.prevent="send" class="access-form">
             @csrf
             <p x-show="mode === 'forgot'">{{ __('Введите адрес почты, указанный при регистрации.') }}</p>

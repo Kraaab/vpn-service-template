@@ -137,5 +137,13 @@
     "Задать новый пароль": "Set new password",
     "Ссылка действует :minutes мин. Если кнопка не работает, скопируйте адрес в браузер.": "This link expires in :minutes minutes. If the button doesn’t work, copy the link into your browser.",
     "Письмо отправлено на :email. Если вы не запрашивали это действие, проигнорируйте письмо.": "This email was sent to :email. If you didn’t request this, ignore this message.",
-    "Язык": "Language"
+    "Язык": "Language",
+    "Вход через :name пока не настроен. Используйте почту.": "Sign-in with :name isn’t set up yet. Please use email.",
+    "Не удалось войти. Повторите попытку или используйте почту.": "Couldn’t sign in. Try again or use your email address.",
+    "Для этого адреса уже есть аккаунт. Войдите прежним способом.": "An account already exists for this address. Use your original sign-in method.",
+    "Продолжить с :name": "Continue with :name",
+    "или по почте": "or use email",
+    "При входе через Google или Apple мы сохраняем хеш идентификатора аккаунта у провайдера и подтверждённый адрес почты.": "When you sign in with Google or Apple, we store a hash of the provider account ID and your verified email address.",
+    "В отдельном файле cookie сохраняется выбранный язык.": "A separate cookie stores your language preference.",
+    "Если вы зарегистрировались через Google или Apple, используйте тот же способ входа.": "If you signed up with Google or Apple, use the same provider to sign in."
 }

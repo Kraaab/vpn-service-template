@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DownloadController;
 use App\Http\Controllers\KitController;
 use App\Http\Controllers\PasswordController;
+use App\Http\Controllers\SocialAuthController;
 use App\Http\Controllers\VerificationController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,7 +23,15 @@ foreach (config('documents') as $slug => $document) {
     Route::view('/'.$slug, 'document', ['document' => $document])->name('documents.'.$slug);
 }
 
+// Apple posts from a different site. Preserve the existing SameSite=Lax session for the GET callback.
+Route::post('/auth/apple/callback', [SocialAuthController::class, 'relayApple'])
+    ->withoutMiddleware('web')->middleware('throttle:30,1,apple');
+
 Route::middleware('guest')->group(function (): void {
+    Route::get('/auth/{provider}', [SocialAuthController::class, 'start'])
+        ->whereIn('provider', ['google', 'apple'])->middleware('throttle:15,1,social')->name('social.start');
+    Route::get('/auth/{provider}/callback', [SocialAuthController::class, 'callback'])
+        ->whereIn('provider', ['google', 'apple'])->middleware('throttle:15,1,callback')->name('social.callback');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1,login')->name('login');
     Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1,register')->name('register');
 });

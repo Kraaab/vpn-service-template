@@ -14,6 +14,24 @@ return [
     |
     */
 
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'authorize' => 'https://accounts.google.com/o/oauth2/v2/auth',
+        'token' => 'https://oauth2.googleapis.com/token',
+        'keys' => 'https://www.googleapis.com/oauth2/v3/certs',
+        'issuers' => ['https://accounts.google.com', 'accounts.google.com'],
+    ],
+
+    'apple' => [
+        'client_id' => env('APPLE_CLIENT_ID'),
+        'client_secret' => env('APPLE_CLIENT_SECRET'),
+        'authorize' => 'https://appleid.apple.com/auth/authorize',
+        'token' => 'https://appleid.apple.com/auth/token',
+        'keys' => 'https://appleid.apple.com/auth/keys',
+        'issuers' => ['https://appleid.apple.com'],
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

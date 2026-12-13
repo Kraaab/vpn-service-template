@@ -853,3 +853,41 @@
     .languages a { padding-inline: 3px; }
     .mast .menu-toggle { width: 28px; }
 }
+.social {
+    margin-top: 20px;
+    display: grid;
+    gap: 10px;
+}
+.social .btn {
+    min-height: 46px;
+    font-size: 15px;
+}
+.social .btn:is(:hover, :focus-visible) {
+    background: var(--stroke);
+    border-color: var(--quiet);
+    transform: translateY(-2px);
+}
+.social small {
+    color: var(--amber);
+    font-size: 14px;
+}
+.social > div {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+.social > div:before, .social > div:after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--stroke);
+}
+@media (max-height: 730px) {
+    .website .modal > div { padding: 21px; }
+    .website .modal { max-height: 96dvh; }
+    .social, .access-form { margin-top: 14px; gap: 12px; }
+    .social > div { margin-top: 0; }
+}
