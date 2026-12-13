@@ -7,7 +7,7 @@
     <title>{{ $sections[$section][0] }} · UI Kit · {{ config('brand.name') }}</title>
     <link rel="icon" href="{{ asset(config('brand.logo')) }}">
     <script>if (localStorage.getItem('kit-theme') === 'light') document.documentElement.dataset.light = '';</script>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/kit.css', 'resources/js/app.js'])
 </head>
 <body x-data="catalog" @keydown.window="shortcut($event)" :class="{'collapsed': collapsed}">
     <a class="skip" href="#content">К содержимому</a>

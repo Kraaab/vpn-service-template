@@ -2,6 +2,9 @@ import Alpine from 'alpinejs';
 import {
     createIcons,
     AppWindow,
+    ArrowDown,
+    MonitorSmartphone,
+    Tablet,
     ArrowLeft,
     ArrowRight,
     ArrowUpRight,
@@ -54,6 +57,9 @@ import drawAurora from './aurora';
 createIcons({
     icons: {
         AppWindow,
+        ArrowDown,
+        MonitorSmartphone,
+        Tablet,
         ArrowLeft,
         ArrowRight,
         ArrowUpRight,
