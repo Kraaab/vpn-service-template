@@ -30,6 +30,9 @@ class SearchTest extends TestCase
                 ->assertSee('hreflang="en" href="'.$base.'?lang=en"', false)
                 ->assertSee('property="og:url" content="'.$url.'"', false);
             $html = $page->getContent();
+            if (str_ends_with($url, '?lang=en')) {
+                $this->assertDoesNotMatchRegularExpression('/\p{Cyrillic}/u', strip_tags($html), $url);
+            }
             $this->assertSame(1, substr_count($html, '<h1'));
             $this->assertSame(1, preg_match('~<title>([^<]+)</title>~', $html, $title));
             $this->assertSame(1, preg_match('~<meta name="description" content="([^"]+)">~', $html, $description));
