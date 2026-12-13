@@ -79,6 +79,17 @@
 .mast-actions {
     gap: 12px;
 }
+.languages {
+    display: flex;
+    align-items: center;
+    font-weight: 750;
+    font-size: 13px;
+    color: #b7c8d3;
+    text-shadow: 0 1px 5px #07131d;
+}
+.languages span { opacity: .6; }
+.languages a { padding: 11px 6px; }
+.languages a:is(:hover, [aria-current]) { color: var(--accent); }
 .enter {
     font-size: 15px;
     min-height: 44px;
@@ -378,7 +389,7 @@
         max-width: 445px;
     }
 }
-@media (max-width: 940px) {
+@media (max-width: 1060px) {
     .website {
         --header: 76px;
     }
@@ -823,4 +834,22 @@
     .demo-hint {
         align-items: start;
     }
+}
+
+@media (max-width: 510px) {
+    .mast-inner { gap: 5px; }
+    .mast .wordmark { font-size: 16px; gap: 5px; }
+    .mast .wordmark img { width: 26px; }
+    .languages { font-size: 12px; }
+    .languages a { padding-inline: 4px; }
+    .mast-actions a.enter[href$="/account"] { font-size: 0; gap: 0; }
+    .mast-actions a.enter[href$="/account"] svg { display: block; }
+    .downloads .learn { display: flex; }
+}
+@media (max-width: 355px) {
+    .mast-actions { gap: 2px; }
+    .mast .wordmark { font-size: 14px; }
+    .mast .wordmark img { width: 21px; }
+    .languages a { padding-inline: 3px; }
+    .mast .menu-toggle { width: 28px; }
 }

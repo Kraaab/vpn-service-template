@@ -15,14 +15,14 @@
         <h2 id="access-title" x-text="titles[mode]"></h2>
         <form x-ref="form" method="post" :action="(@js($endpoints))[mode] || null" @submit.prevent="send" class="access-form">
             @csrf
-            <p x-show="mode === 'forgot'">Введите адрес почты, указанный при регистрации.</p>
-            <p x-show="mode === 'sent'" role="status">Если такой аккаунт есть, на почту придёт ссылка для сброса пароля. Новую ссылку можно запросить через минуту.</p>
-            <p x-show="mode === 'invalid'">Эта ссылка недействительна или уже использована. Запросите новое письмо.</p>
+            <p x-show="mode === 'forgot'">{{ __('Введите адрес почты, указанный при регистрации.') }}</p>
+            <p x-show="mode === 'sent'" role="status">{{ __('Если такой аккаунт есть, на почту придёт ссылка для сброса пароля. Новую ссылку можно запросить через минуту.') }}</p>
+            <p x-show="mode === 'invalid'">{{ __('Эта ссылка недействительна или уже использована. Запросите новое письмо.') }}</p>
             @if(session()->has('reset'))
-                <p x-show="mode === 'reset'">Аккаунт · {{ session('reset.email') }}</p>
+                <p x-show="mode === 'reset'">{{ __('Аккаунт') }} · {{ session('reset.email') }}</p>
                 <input type="hidden" name="reset_id" value="{{ session('reset.id') }}" x-bind:disabled="mode !== 'reset'">
             @endif
-            <p x-show="mode === 'done'">Теперь вы можете войти с новым паролем.</p>
+            <p x-show="mode === 'done'">{{ __('Теперь вы можете войти с новым паролем.') }}</p>
             <div x-show="['login','register','forgot'].includes(mode)">
                 <x-ui.field name="email" label="Электронная почта" type="email" icon="mail"
                     autocomplete="email" placeholder="name@example.com" required maxlength="254"
@@ -30,13 +30,13 @@
                     error="errors.email?.[0]" x-on:input="email = $el.value; errors.email = null"/>
             </div>
             @auth
-                <p x-show="mode === 'expired'">Срок действия ссылки истёк или она неверна. Запросите новое письмо.</p>
-                <p x-show="['verify','resent'].includes(mode)">Откройте письмо, отправленное на <strong>{{ auth()->user()->email }}</strong>, и подтвердите адрес для входа в кабинет.</p>
-                <p x-show="mode === 'resent'" role="status">Новое письмо отправлено.</p>
+                <p x-show="mode === 'expired'">{{ __('Срок действия ссылки истёк или она неверна. Запросите новое письмо.') }}</p>
+                <p x-show="['verify','resent'].includes(mode)">{{ __('Откройте письмо, отправленное на') }} <strong>{{ auth()->user()->email }}</strong>{{ __(', и подтвердите адрес для входа в кабинет.') }}</p>
+                <p x-show="mode === 'resent'" role="status">{{ __('Новое письмо отправлено.') }}</p>
             @endauth
             <div x-show="needsPassword">
                 <x-ui.field name="password" label="Пароль" type="password" icon="lock-keyhole"
-                    required minlength="8" maxlength="72" placeholder="Не менее 8 символов"
+                    required minlength="8" maxlength="72" :placeholder="__('Не менее 8 символов')"
                     x-bind:disabled="!needsPassword"
                     x-bind:autocomplete="mode === 'login' ? 'current-password' : 'new-password'"
                     error="errors.password?.[0]" x-on:input="errors.password = null"/>
@@ -47,20 +47,20 @@
                     error="errors.password_confirmation?.[0]" x-on:input="errors.password_confirmation = null"/>
             </div>
             @if(app()->isLocal() && config('mail.default') === 'array')
-                <small x-show="['sent','verify','resent'].includes(mode)">Локальный ящик · storage/app/private/mailbox</small>
+                <small x-show="['sent','verify','resent'].includes(mode)">{{ __('Локальный ящик') }} · storage/app/private/mailbox</small>
             @endif
-            <button type="button" class="text-link self-start" x-show="mode === 'login'" @click="change('forgot')">Забыли пароль?</button>
+            <button type="button" class="text-link self-start" x-show="mode === 'login'" @click="change('forgot')">{{ __('Забыли пароль?') }}</button>
             <p class="form-error" role="alert" x-show="errors.form" x-text="errors.form?.[0]"></p>
-            <x-ui.button type="submit" x-bind:disabled="sending" x-text="sending ? 'Подождите…' : actions[mode]"/>
+            <x-ui.button type="submit" x-bind:disabled="sending" x-text="sending ? actions.wait : actions[mode]"/>
             @guest
-                <button type="button" class="text-link" x-show="mode === 'login'" @click="change('register')">Создать аккаунт</button>
-                <button type="button" class="text-link" x-show="!['login','done'].includes(mode)" @click="change('login')">Вернуться ко входу</button>
+                <button type="button" class="text-link" x-show="mode === 'login'" @click="change('register')">{{ __('Создать аккаунт') }}</button>
+                <button type="button" class="text-link" x-show="!['login','done'].includes(mode)" @click="change('login')">{{ __('Вернуться ко входу') }}</button>
             @endguest
         </form>
         @auth
             <form method="post" action="{{ route('logout') }}" class="mt-4 text-center">
                 @csrf
-                <button class="text-link">Выйти</button>
+                <button class="text-link">{{ __('Выйти') }}</button>
             </form>
         @endauth
     </x-ui.dialog>

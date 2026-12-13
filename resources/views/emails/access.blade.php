@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,9 +11,9 @@
         <h1 style="font-size:26px;margin:22px 0 0">{{ $title }}</h1>
         <p>{{ $description }}</p>
         <p><a href="{{ $url }}" style="display:inline-block;background:#56efc4;color:#09241d;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:bold">{{ $action }}</a></p>
-        <p>Ссылка действует {{ $minutes }} мин. Если кнопка не работает, скопируйте адрес в браузер.</p>
+        <p>{{ __('Ссылка действует :minutes мин. Если кнопка не работает, скопируйте адрес в браузер.', ['minutes' => $minutes]) }}</p>
         <p style="font-size:13px;word-break:break-all;color:#56efc4">{{ $url }}</p>
-        <p style="font-size:14px;color:#a1abbb">Письмо отправлено на {{ $email }}. Если вы не запрашивали это действие, проигнорируйте письмо.</p>
+        <p style="font-size:14px;color:#a1abbb">{{ __('Письмо отправлено на :email. Если вы не запрашивали это действие, проигнорируйте письмо.', ['email' => $email]) }}</p>
     </div>
 </body>
 </html>

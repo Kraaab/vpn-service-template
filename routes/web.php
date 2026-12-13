@@ -44,3 +44,5 @@ Route::middleware('auth')->group(function (): void {
 Route::post('/forgot-password', [PasswordController::class, 'send'])->middleware('throttle:5,1,forgot')->name('password.email');
 Route::get('/reset-password/{token}', [PasswordController::class, 'open'])->middleware('throttle:10,1,open')->name('password.reset');
 Route::post('/reset-password', [PasswordController::class, 'update'])->middleware('throttle:5,1,reset')->name('password.update');
+
+Route::fallback(fn () => response()->view('errors.404', [], 404));

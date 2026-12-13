@@ -1,3 +1,7 @@
+import english from '../../lang/en.json';
+
+const t = (text) => document.documentElement.lang === 'en' ? english[text] ?? text : text;
+
 export default () => ({
     mode: 'login',
     errors: {},
@@ -7,28 +11,29 @@ export default () => ({
         return ['login', 'register', 'reset'].includes(this.mode);
     },
     titles: {
-        forgot: 'Восстановление пароля',
-        sent: 'Проверьте почту',
-        reset: 'Новый пароль',
-        invalid: 'Ссылка устарела',
-        done: 'Пароль изменён',
-        verify: 'Проверьте почту',
-        expired: 'Ссылка устарела',
-        resent: 'Проверьте почту',
-        login: 'Вход',
-        register: 'Регистрация',
+        forgot: t('Восстановление пароля'),
+        sent: t('Проверьте почту'),
+        reset: t('Новый пароль'),
+        invalid: t('Ссылка устарела'),
+        done: t('Пароль изменён'),
+        verify: t('Проверьте почту'),
+        expired: t('Ссылка устарела'),
+        resent: t('Проверьте почту'),
+        login: t('Вход'),
+        register: t('Регистрация'),
     },
     actions: {
-        forgot: 'Отправить ссылку',
-        sent: 'Отправить ещё раз',
-        reset: 'Сохранить пароль',
-        invalid: 'Запросить ссылку',
-        done: 'Войти',
-        verify: 'Отправить ещё раз',
-        expired: 'Запросить ссылку',
-        resent: 'Отправить ещё раз',
-        login: 'Войти',
-        register: 'Создать аккаунт',
+        wait: t('Подождите…'),
+        forgot: t('Отправить ссылку'),
+        sent: t('Отправить ещё раз'),
+        reset: t('Сохранить пароль'),
+        invalid: t('Запросить ссылку'),
+        done: t('Войти'),
+        verify: t('Отправить ещё раз'),
+        expired: t('Запросить ссылку'),
+        resent: t('Отправить ещё раз'),
+        login: t('Войти'),
+        register: t('Создать аккаунт'),
     },
     init() {
         const mode = this.$el.dataset.initial;
@@ -75,18 +80,18 @@ export default () => ({
                 this.errors = (await response.json()).errors;
                 form.elements[Object.keys(this.errors)[0]]?.focus();
             } else if (response.status === 429) {
-                this.errors.form = ['Слишком много попыток. Попробуйте через минуту.'];
+                this.errors.form = [t('Слишком много попыток. Попробуйте через минуту.')];
             } else if (response.status === 419 || response.status === 401) {
-                this.errors.form = ['Сеанс истёк. Обновите страницу.'];
+                this.errors.form = [t('Сеанс истёк. Обновите страницу.')];
             } else if (response.ok && !response.redirected) {
                 const result = await response.json();
                 if (result.redirect) window.location.assign(result.redirect);
                 else this.change(result.mode);
             } else {
-                this.errors.form = ['Не удалось выполнить запрос. Попробуйте позже.'];
+                this.errors.form = [t('Не удалось выполнить запрос. Попробуйте позже.')];
             }
         } catch {
-            this.errors.form = ['Проверьте соединение и попробуйте ещё раз.'];
+            this.errors.form = [t('Проверьте соединение и попробуйте ещё раз.')];
         } finally {
             this.sending = false;
         }

@@ -27,7 +27,7 @@ class CredentialsRequest extends FormRequest
             $rules['password'] = ['bail', 'required', 'string', 'min:8', 'max:72',
                 function (string $attribute, mixed $value, Closure $fail): void {
                     if (strlen($value) > 72) {
-                        $fail('Пароль должен занимать не более 72 байт. Попробуйте сократить его.');
+                        $fail(__('Пароль должен занимать не более 72 байт. Попробуйте сократить его.'));
                     }
                 },
             ];
@@ -45,10 +45,10 @@ class CredentialsRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.unique' => 'Этот адрес уже зарегистрирован. Войдите в аккаунт.',
-            'email.*' => 'Укажите корректный адрес почты.',
-            'password_confirmation.*' => 'Пароли не совпадают.',
-            'password.*' => 'Введите пароль от 8 до 72 символов.',
+            'email.unique' => __('Этот адрес уже зарегистрирован. Войдите в аккаунт.'),
+            'email.*' => __('Укажите корректный адрес почты.'),
+            'password_confirmation.*' => __('Пароли не совпадают.'),
+            'password.*' => __('Введите пароль от 8 до 72 символов.'),
         ];
     }
 }

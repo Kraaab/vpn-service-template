@@ -30,7 +30,7 @@ class AuthController extends Controller
     public function login(CredentialsRequest $request): JsonResponse
     {
         if (! Auth::attempt($request->safe()->only(['email', 'password']))) {
-            throw ValidationException::withMessages(['password' => 'Неверная почта или пароль.']);
+            throw ValidationException::withMessages(['password' => __('Неверная почта или пароль.')]);
         }
 
         return $this->signedIn($request);

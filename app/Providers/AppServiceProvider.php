@@ -17,22 +17,22 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         VerifyEmail::toMailUsing(fn (User $user, string $url): MailMessage => (new MailMessage)
-            ->subject('Подтвердите почту · '.config('brand.name'))
+            ->subject(__('Подтвердите почту').' · '.config('brand.name'))
             ->view('emails.access', [
-                'title' => 'Подтвердите почту',
-                'description' => 'Подтвердите адрес, чтобы открыть личный кабинет.',
-                'action' => 'Подтвердить адрес',
+                'title' => __('Подтвердите почту'),
+                'description' => __('Подтвердите адрес, чтобы открыть личный кабинет.'),
+                'action' => __('Подтвердить адрес'),
                 'url' => $url,
                 'minutes' => config('auth.verification.expire', 60),
                 'email' => $user->email,
             ]));
 
         ResetPassword::toMailUsing(fn (User $user, string $token): MailMessage => (new MailMessage)
-            ->subject('Смена пароля · '.config('brand.name'))
+            ->subject(__('Смена пароля').' · '.config('brand.name'))
             ->view('emails.access', [
-                'title' => 'Смена пароля',
-                'description' => 'Вы запросили ссылку для восстановления доступа к аккаунту. Задайте новый пароль по кнопке ниже.',
-                'action' => 'Задать новый пароль',
+                'title' => __('Смена пароля'),
+                'description' => __('Вы запросили ссылку для восстановления доступа к аккаунту. Задайте новый пароль по кнопке ниже.'),
+                'action' => __('Задать новый пароль'),
                 'url' => route('password.reset', ['token' => $token, 'email' => $user->email]),
                 'minutes' => config('auth.passwords.users.expire'),
                 'email' => $user->email,

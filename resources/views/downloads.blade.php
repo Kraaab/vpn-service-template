@@ -1,6 +1,6 @@
 <x-site :title="__('Скачать для :platform', ['platform' => $name])">
     <div class="wrap downloads">
-        <a class="learn" href="{{ route('home') }}#devices"><x-ui.icon name="arrow-left" :size="17"/> На главную</a>
+        <a class="learn" href="{{ route('home') }}#devices"><x-ui.icon name="arrow-left" :size="17"/> {{ __('На главную') }}</a>
         <section class="download-hero">
             <x-platform-icon :platform="$platform"/>
             <h1>{{ __(':brand для :platform', ['brand' => config('brand.name'), 'platform' => $name]) }}</h1>
