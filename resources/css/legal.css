@@ -1,0 +1,80 @@
+.legal {
+    padding-block: clamp(36px, 5vw, 72px) var(--section-gap);
+}
+.legal header {
+    border-bottom: 1px solid var(--stroke);
+    padding-bottom: 36px;
+}
+.legal .learn {
+    display: inline-flex;
+}
+.legal h1 {
+    margin: 30px 0 18px;
+    font-size: clamp(25px, 4vw, 54px);
+    overflow-wrap: anywhere;
+    letter-spacing: -.045em;
+}
+.legal header p, .legal header small {
+    display: inline-block;
+    font-size: 14px;
+    margin-right: 20px;
+}
+.legal header small { color: var(--accent); }
+.legal-body {
+    display: grid;
+    grid-template-columns: minmax(210px, 26%) 1fr;
+    align-items: start;
+    gap: 8%;
+    padding-top: 44px;
+}
+.legal-body nav {
+    position: sticky;
+    top: 36px;
+}
+.legal-body nav strong {
+    display: block;
+    margin-bottom: 16px;
+    font-size: 17px;
+}
+.legal-body nav a {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding-block: 9px;
+    color: #b7c1d0;
+}
+.legal-body nav span {
+    font-size: 12px;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+.legal-body nav a:hover, .legal-body :target h2 {
+    color: var(--accent);
+}
+.legal .reading { padding: 0; min-width: 0; }
+.legal .reading section + section {
+    border-top: 1px solid var(--stroke);
+    padding-top: 32px;
+    margin-top: 32px;
+}
+.legal .reading h2 {
+    font-size: clamp(22px, 2.2vw, 30px);
+    letter-spacing: -.035em;
+    transition: color .25s;
+}
+.legal .reading p { color: #bec8d5; }
+.registration-docs {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+}
+.registration-docs a:hover { color: var(--accent); }
+@media (max-width: 780px) {
+    .legal-body { grid-template-columns: 1fr; gap: 32px; padding-top: 26px; }
+    .legal-body nav { position: static; }
+    .legal .reading { font-size: 16px; }
+    .legal header small { margin: 8px 0 0; }
+}
+@media (max-width: 400px) {
+    .legal h1 { font-size: 6.7vw; }
+}

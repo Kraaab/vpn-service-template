@@ -629,17 +629,6 @@
     font-size: clamp(27px, 4vw, 47px);
     letter-spacing: -0.04em;
 }
-.reading h2 {
-    margin-top: 36px;
-}
-.reading aside {
-    margin-block: 28px;
-    padding: 18px 22px;
-    background: var(--tint);
-    border-radius: var(--radius);
-    color: var(--accent);
-    font-size: 15px;
-}
 .reading p {
     margin-top: 14px;
 }

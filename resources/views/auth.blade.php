@@ -56,6 +56,10 @@
             <p class="form-error" role="alert" x-show="errors.form" x-text="errors.form?.[0]"></p>
             <x-ui.button type="submit" x-bind:disabled="sending" x-text="sending ? actions.wait : actions[mode]"/>
             @guest
+                <div class="registration-docs" x-show="mode === 'register'">
+                    <a href="{{ route('documents.terms') }}" target="_blank" rel="noopener">{{ __('Условия использования') }}</a>
+                    · <a href="{{ route('documents.privacy') }}" target="_blank" rel="noopener">{{ __('Конфиденциальность') }}</a>
+                </div>
                 <button type="button" class="text-link" x-show="mode === 'login'" @click="change('register')">{{ __('Создать аккаунт') }}</button>
                 <button type="button" class="text-link" x-show="!['login','done'].includes(mode)" @click="change('login')">{{ __('Вернуться ко входу') }}</button>
             @endguest

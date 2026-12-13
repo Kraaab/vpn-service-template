@@ -14,10 +14,13 @@ class PublicPagesTest extends TestCase
             ->assertSee('id="devices"', false)->assertDontSee('/ui-kit');
     }
 
-    public function test_both_footer_documents_disclose_their_example_status(): void
+    public function test_footer_documents_have_sections_and_disclose_their_example_status(): void
     {
-        foreach (['/privacy', '/terms'] as $path) {
-            $this->withoutVite()->get($path)->assertOk()->assertSeeText(['Пример документа', 'На главную']);
+        $home = $this->withoutVite()->get('/');
+        foreach (['/privacy', '/terms', '/cookies'] as $path) {
+            $home->assertSee($path);
+            $this->get($path.'?lang=en')->assertOk()->assertSeeText('On this page')->assertDontSee(':minutes')->assertSee('href="#section-1"', false);
+            $this->withoutVite()->get($path.'?lang=ru')->assertOk()->assertSeeText(['Пример документа', 'На главную']);
         }
     }
 }
