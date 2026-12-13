@@ -391,6 +391,13 @@
     .landscape {
         min-height: 604px;
     }
+    .landscape:after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, #070e183d 0, #070e185c 50%, transparent 76%);
+        z-index: -1;
+    }
     .landscape:before {
         background-position:
             0 0,
@@ -454,13 +461,16 @@
         min-height: 0;
         padding: calc(var(--header) + 49px) 0 clamp(230px, 63vw, 340px);
     }
+    .landscape:after {
+        display: none;
+    }
     .landscape:before {
         background:
             linear-gradient(
                 180deg,
                 #070e18 0%,
-                #080e18 34%,
-                #070e18d6 45%,
+                #080e18 41%,
+                #070e18dc 49%,
                 transparent 72%,
                 transparent 85%,
                 var(--canvas) 100%
