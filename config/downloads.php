@@ -1,8 +1,24 @@
 <?php
 
 return [
-    'windows' => 'Windows',
-    'macos' => 'macOS',
-    'ios' => 'iOS',
-    'android' => 'Android',
+    'windows' => [
+        'name' => 'Windows',
+        'question' => 'Как найти файл в Windows?',
+        'answer' => 'Откройте Проводник и выберите «Загрузки». Если папка была изменена, откройте список загрузок в браузере и найдите Aurora-VPN-windows.txt.',
+    ],
+    'macos' => [
+        'name' => 'macOS',
+        'question' => 'Где искать загрузку на Mac?',
+        'answer' => 'Откройте Finder и выберите «Загрузки» в боковой панели. Если используете Safari, найдите Aurora-VPN-macos.txt в списке загрузок браузера.',
+    ],
+    'ios' => [
+        'name' => 'iOS',
+        'question' => 'Куда Safari сохраняет файл на iPhone?',
+        'answer' => 'В Safari нажмите кнопку загрузок рядом с адресной строкой. Файл Aurora-VPN-ios.txt также можно найти через поиск в приложении «Файлы».',
+    ],
+    'android' => [
+        'name' => 'Android',
+        'question' => 'Где найти файл на Android?',
+        'answer' => 'Откройте меню Chrome и выберите «Скачанные файлы». Если пользуетесь другим браузером, найдите Aurora-VPN-android.txt в файловом менеджере телефона.',
+    ],
 ];

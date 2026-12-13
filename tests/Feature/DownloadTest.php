@@ -10,8 +10,8 @@ class DownloadTest extends TestCase
     {
         $home = $this->withoutVite()->get('/');
         foreach (['windows' => 'Windows', 'macos' => 'macOS', 'ios' => 'iOS', 'android' => 'Android'] as $slug => $name) {
-            $home->assertSee("/download/$slug");
-            $this->get("/download/$slug")->assertOk()->assertSeeText("Скачать для $name")->assertSee("/download/$slug/file");
+            $home->assertViewIs('home')->assertSee("/download/$slug");
+            $this->get("/download/$slug")->assertOk()->assertViewIs('home')->assertSeeText("Aurora-VPN-$slug.txt")->assertSeeText("Скачать для $name")->assertSee("/download/$slug/file");
             $this->get("/download/$slug/file")->assertOk()->assertDownload("Aurora-VPN-$slug.txt")
                 ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')->assertContent($name);
         }

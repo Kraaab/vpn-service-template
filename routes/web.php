@@ -14,7 +14,7 @@ Route::get('/sitemap.xml', [SearchController::class, 'sitemap'])->withoutMiddlew
 
 Route::view('/', 'home')->name('home');
 
-Route::get('/download/{platform}', [DownloadController::class, 'show'])
+Route::view('/download/{platform}', 'home')
     ->whereIn('platform', array_keys(config('downloads')))->name('download.show');
 Route::get('/download/{platform}/file', [DownloadController::class, 'file'])
     ->whereIn('platform', array_keys(config('downloads')))->name('download.file');
