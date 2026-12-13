@@ -1,0 +1,57 @@
+import {
+    createIcons,
+    ArrowDown,
+    ArrowLeft,
+    ArrowRight,
+    ArrowUpRight,
+    ChevronDown,
+    Download,
+    Eye,
+    EyeOff,
+    Globe,
+    Info,
+    Laptop,
+    LayoutGrid,
+    LoaderCircle,
+    LockKeyhole,
+    LogOut,
+    Mail,
+    Menu,
+    MonitorSmartphone,
+    Power,
+    Smartphone,
+    User,
+    X,
+} from 'lucide';
+
+const siteIcons = {
+    ArrowDown,
+    ArrowLeft,
+    ArrowRight,
+    ArrowUpRight,
+    ChevronDown,
+    Download,
+    Eye,
+    EyeOff,
+    Globe,
+    Info,
+    Laptop,
+    LayoutGrid,
+    LoaderCircle,
+    LockKeyhole,
+    LogOut,
+    Mail,
+    Menu,
+    MonitorSmartphone,
+    Power,
+    Smartphone,
+    User,
+    X,
+};
+
+export function renderIcons(additionalIcons = {}) {
+    createIcons({
+        icons: { ...siteIcons, ...additionalIcons },
+        attrs: { 'stroke-width': 1.75 },
+    });
+}

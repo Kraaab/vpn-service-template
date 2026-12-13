@@ -9,8 +9,41 @@
     if ($initial === 'reset' && !session()->has('reset')) {
         $initial = 'invalid';
     }
+    $copy = [
+        'titles' => [
+            'forgot' => __('Восстановление пароля'),
+            'sent' => __('Проверьте почту'),
+            'reset' => __('Новый пароль'),
+            'invalid' => __('Ссылка устарела'),
+            'done' => __('Пароль изменён'),
+            'verify' => __('Проверьте почту'),
+            'expired' => __('Ссылка устарела'),
+            'resent' => __('Проверьте почту'),
+            'login' => __('Вход'),
+            'register' => __('Регистрация'),
+        ],
+        'actions' => [
+            'wait' => __('Подождите…'),
+            'forgot' => __('Отправить ссылку'),
+            'sent' => __('Отправить ещё раз'),
+            'reset' => __('Сохранить пароль'),
+            'invalid' => __('Запросить ссылку'),
+            'done' => __('Войти'),
+            'verify' => __('Отправить ещё раз'),
+            'expired' => __('Запросить ссылку'),
+            'resent' => __('Отправить ещё раз'),
+            'login' => __('Войти'),
+            'register' => __('Создать аккаунт'),
+        ],
+        'messages' => [
+            'throttled' => __('Слишком много попыток. Попробуйте через минуту.'),
+            'expired' => __('Сеанс истёк. Обновите страницу.'),
+            'failed' => __('Не удалось выполнить запрос. Попробуйте позже.'),
+            'offline' => __('Проверьте соединение и попробуйте ещё раз.'),
+        ],
+    ];
 @endphp
-<div x-data="access" data-initial="{{ $initial }}" @open-auth.window="open($event.detail)">
+<div x-data="access(@js($copy))" data-initial="{{ $initial }}" @open-auth.window="open($event.detail)">
     <x-ui.dialog x-ref="dialog" aria-labelledby="access-title" @close="close()">
         <h2 id="access-title" x-text="titles[mode]"></h2>
         @guest
