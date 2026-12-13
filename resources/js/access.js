@@ -3,8 +3,8 @@ export default () => ({
     errors: {},
     sending: false,
     email: '',
-    titles: { login: 'Вход', register: 'Регистрация' },
-    actions: { login: 'Войти', register: 'Создать аккаунт' },
+    titles: { verify:'Проверьте почту', expired:'Ссылка устарела', resent:'Проверьте почту', login: 'Вход', register: 'Регистрация' },
+    actions: { verify:'Отправить ещё раз', expired:'Запросить ссылку', resent:'Отправить ещё раз', login: 'Войти', register: 'Создать аккаунт' },
     init() {
         const mode = this.$el.dataset.initial;
         if (Object.hasOwn(this.titles, mode)) {
@@ -20,7 +20,7 @@ export default () => ({
         this.errors = {};
         this.$refs.form.reset();
         this.$nextTick(() => {
-            this.$refs.form.elements.email.value = this.email;
+            if (this.$refs.form.elements.email) this.$refs.form.elements.email.value = this.email;
             [...this.$refs.form.elements].find((el) => el.offsetWidth)?.focus();
         });
     },
