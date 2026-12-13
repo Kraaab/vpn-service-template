@@ -1,4 +1,4 @@
-<x-site :title="$document['title']">
+<x-site :title="$document['title']" :description="__($document['description'])">
     <article class="wrap reading">
         <a class="learn" href="{{ route('home') }}"><x-ui.icon name="arrow-left" :size="17"/> {{ __('На главную') }}</a>
         <h1>{{ __($document['title']) }}</h1>

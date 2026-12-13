@@ -1,4 +1,5 @@
-<x-site :title="__('Скачать для :platform', ['platform' => $name])">
+<x-site :title="__('Версия для :platform', ['platform' => $name])"
+        :description="__('Демонстрационная загрузка для :platform. Проверьте выбор платформы, скачайте тестовый файл .txt и узнайте, где его найти на устройстве.', ['platform' => $name])">
     <div class="wrap downloads">
         <a class="learn" href="{{ route('home') }}#devices"><x-ui.icon name="arrow-left" :size="17"/> {{ __('На главную') }}</a>
         <section class="download-hero">

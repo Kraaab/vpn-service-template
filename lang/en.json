@@ -145,5 +145,11 @@
     "или по почте": "or use email",
     "При входе через Google или Apple мы сохраняем хеш идентификатора аккаунта у провайдера и подтверждённый адрес почты.": "When you sign in with Google or Apple, we store a hash of the provider account ID and your verified email address.",
     "В отдельном файле cookie сохраняется выбранный язык.": "A separate cookie stores your language preference.",
-    "Если вы зарегистрировались через Google или Apple, используйте тот же способ входа.": "If you signed up with Google or Apple, use the same provider to sign in."
+    "Если вы зарегистрировались через Google или Apple, используйте тот же способ входа.": "If you signed up with Google or Apple, use the same provider to sign in.",
+    "VPN для компьютера и телефона": "VPN for desktop and mobile",
+    "Как работает VPN в публичных сетях Wi-Fi, какие устройства поддерживаются и что доступно в демоверсии. Загляните в личный кабинет и выберите платформу.": "See how a VPN works on public Wi-Fi, explore supported devices and try the demo dashboard. Choose your platform to preview the download.",
+    "Какие данные использует сайт при регистрации и входе, зачем нужны файлы cookie и чем данные аккаунта отличаются от примеров в кабинете.": "Learn what information the site uses for sign-up and sign-in, why it uses cookies and which dashboard details are examples.",
+    "Условия доступа к демонстрационной версии. Регистрация, восстановление пароля, тестовые загрузки и ограничения личного кабинета.": "Read the terms of access to the demo, including registration, password recovery, test downloads and dashboard limitations.",
+    "Версия для :platform": ":platform version",
+    "Демонстрационная загрузка для :platform. Проверьте выбор платформы, скачайте тестовый файл .txt и узнайте, где его найти на устройстве.": "Preview the :platform download. Confirm your selection, download a sample .txt file and learn where to find it on your device."
 }

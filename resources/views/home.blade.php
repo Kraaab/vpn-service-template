@@ -1,4 +1,4 @@
-<x-site landing>
+<x-site landing title="VPN для компьютера и телефона" :description="__('Как работает VPN в публичных сетях Wi-Fi, какие устройства поддерживаются и что доступно в демоверсии. Загляните в личный кабинет и выберите платформу.')">
     <section class="landscape">
         <div class="wrap launch">
             <h1>{{ __(config('product.headline.0')) }}<br><span>{{ __(config('product.headline.1')) }}</span></h1>

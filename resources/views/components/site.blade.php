@@ -1,16 +1,13 @@
-@props(['title' => null, 'landing' => false])
+@props(['title' => null, 'description' => null, 'landing' => false])
 <!doctype html>
 <html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
-    <title>{{ $title ? __($title).' · ' : '' }}{{ config('brand.name') }}</title>
+    <x-metadata :title="$title" :description="$description" :landing="$landing"/>
     @if($landing)
-        <meta name="description" content="{{ __(config('product.intro')) }}">
         <link rel="preload" href="{{ asset('aurora.webp') }}" as="image">
-    @else
-        <meta name="robots" content="noindex">
     @endif
     <link rel="icon" href="{{ asset(config('brand.logo')) }}">
     <style>:root { --landscape: url("{{ asset('aurora.webp') }}") }</style>

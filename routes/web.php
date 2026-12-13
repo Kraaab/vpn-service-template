@@ -4,9 +4,13 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DownloadController;
 use App\Http\Controllers\KitController;
 use App\Http\Controllers\PasswordController;
+use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SocialAuthController;
 use App\Http\Controllers\VerificationController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/robots.txt', [SearchController::class, 'robots'])->withoutMiddleware('web');
+Route::get('/sitemap.xml', [SearchController::class, 'sitemap'])->withoutMiddleware('web')->name('sitemap');
 
 Route::view('/', 'home')->name('home');
 
