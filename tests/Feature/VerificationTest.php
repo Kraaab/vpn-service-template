@@ -42,7 +42,7 @@ class VerificationTest extends TestCase
     {
         $user = User::factory()->unverified()->create();
         $other = User::factory()->unverified()->create();
-        $this->actingAs($other)->get($this->link($user))->assertForbidden();
+        $this->withoutVite()->actingAs($other)->get($this->link($user))->assertForbidden()->assertSeeText('Проверьте аккаунт');
         $this->assertFalse($user->refresh()->hasVerifiedEmail());
         $this->assertFalse($other->refresh()->hasVerifiedEmail());
     }

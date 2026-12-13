@@ -44,9 +44,11 @@ export default () => ({
         this.mode = mode;
         this.errors = {};
         this.$refs.form.reset();
-        this.$nextTick(() => {
-            if (this.$refs.form.elements.email) this.$refs.form.elements.email.value = this.email;
-            [...this.$refs.form.elements].find((el) => el.offsetWidth)?.focus();
+        this.$refs.form.elements.email.value = this.email;
+        queueMicrotask(() => {
+            if (this.$refs.dialog.open && !this.$refs.form.contains(document.activeElement)) {
+                [...this.$refs.form.elements].find((el) => el.offsetWidth)?.focus();
+            }
         });
     },
     close() {

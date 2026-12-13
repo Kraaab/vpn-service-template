@@ -30,17 +30,20 @@ class PasswordController extends Controller
             return to_route('home', ['auth' => 'invalid']);
         }
 
-        $request->session()->put('reset', compact('email', 'token'));
+        $request->session()->put('reset', ['email' => $email, 'token' => $token, 'id' => Str::random(32)]);
 
         return to_route('home', ['auth' => 'reset']);
     }
 
     public function update(CredentialsRequest $request): JsonResponse
     {
-        $reset = $request->session()->pull('reset');
-        if (! $reset) {
+        $reset = $request->session()->get('reset');
+        if (! $reset || $request->input('reset_id') !== $reset['id']) {
             return response()->json(['mode' => 'invalid']);
         }
+
+        $request->session()->forget('reset');
+        unset($reset['id']);
 
         $status = Password::reset(
             [...$reset, 'password' => $request->validated('password')],

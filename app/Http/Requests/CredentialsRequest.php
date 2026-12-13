@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 
@@ -14,7 +15,7 @@ class CredentialsRequest extends FormRequest
         }
     }
 
-    /** @return array<string, list<string>> */
+    /** @return array<string, list<string|Closure>> */
     public function rules(): array
     {
         $rules = ['email' => ['bail', 'required', 'string', 'max:254', 'email']];
@@ -23,7 +24,13 @@ class CredentialsRequest extends FormRequest
         }
 
         if (! $this->routeIs('password.email')) {
-            $rules['password'] = ['required', 'string', 'min:8', 'max:72'];
+            $rules['password'] = ['bail', 'required', 'string', 'min:8', 'max:72',
+                function (string $attribute, mixed $value, Closure $fail): void {
+                    if (strlen($value) > 72) {
+                        $fail('Пароль должен занимать не более 72 байт. Попробуйте сократить его.');
+                    }
+                },
+            ];
         }
 
         if ($this->routeIs('password.update')) {

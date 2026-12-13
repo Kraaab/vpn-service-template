@@ -41,6 +41,13 @@ class AuthTest extends TestCase
         $this->get('/account')->assertRedirect(route('home', ['auth' => 'login']));
     }
 
+    public function test_multibyte_password_is_not_silently_truncated(): void
+    {
+        $this->postJson('/register', ['email' => 'demo@example.com', 'password' => str_repeat('Я', 37)])
+            ->assertJsonValidationErrors('password');
+        $this->assertGuest();
+    }
+
     public function test_repeated_unsuccessful_logins_are_throttled(): void
     {
         $credentials = ['email' => 'test@example.com', 'password' => 'wrong-password'];

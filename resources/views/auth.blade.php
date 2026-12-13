@@ -5,7 +5,7 @@
         : ['login' => route('login'), 'register' => route('register')];
     $endpoints['forgot'] = $endpoints['sent'] = route('password.email');
     $endpoints['reset'] = route('password.update');
-    $initial = is_string($initial) && (isset($endpoints[$initial]) || in_array($initial, ['invalid', 'done'])) ? $initial : '';
+    $initial = is_string($initial) && ((isset($endpoints[$initial]) && $initial !== 'sent') || in_array($initial, ['invalid', 'done'])) ? $initial : '';
     if ($initial === 'reset' && !session()->has('reset')) {
         $initial = 'invalid';
     }
@@ -18,13 +18,17 @@
             <p x-show="mode === 'forgot'">Введите адрес почты, указанный при регистрации.</p>
             <p x-show="mode === 'sent'" role="status">Если такой аккаунт есть, на почту придёт ссылка для сброса пароля. Новую ссылку можно запросить через минуту.</p>
             <p x-show="mode === 'invalid'">Эта ссылка недействительна или уже использована. Запросите новое письмо.</p>
+            @if(session()->has('reset'))
+                <p x-show="mode === 'reset'">Аккаунт · {{ session('reset.email') }}</p>
+                <input type="hidden" name="reset_id" value="{{ session('reset.id') }}" x-bind:disabled="mode !== 'reset'">
+            @endif
             <p x-show="mode === 'done'">Теперь вы можете войти с новым паролем.</p>
-                <div x-show="['login','register','forgot'].includes(mode)">
-                    <x-ui.field name="email" label="Электронная почта" type="email" icon="mail"
-                        autocomplete="email" placeholder="name@example.com" required maxlength="254"
-                        x-bind:disabled="!['login','register','forgot','sent'].includes(mode)"
-                        error="errors.email?.[0]" x-on:input="email = $el.value; errors.email = null"/>
-                </div>
+            <div x-show="['login','register','forgot'].includes(mode)">
+                <x-ui.field name="email" label="Электронная почта" type="email" icon="mail"
+                    autocomplete="email" placeholder="name@example.com" required maxlength="254"
+                    x-bind:disabled="!['login','register','forgot','sent'].includes(mode)"
+                    error="errors.email?.[0]" x-on:input="email = $el.value; errors.email = null"/>
+            </div>
             @auth
                 <p x-show="mode === 'expired'">Срок действия ссылки истёк или она неверна. Запросите новое письмо.</p>
                 <p x-show="['verify','resent'].includes(mode)">Откройте письмо, отправленное на <strong>{{ auth()->user()->email }}</strong>, и подтвердите адрес для входа в кабинет.</p>

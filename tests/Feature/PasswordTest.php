@@ -32,9 +32,9 @@ class PasswordTest extends TestCase
         $url = $this->link($user);
         $this->get($url)->assertRedirect(route('home', ['auth' => 'reset']));
 
-        $this->postJson('/reset-password', ['password' => 'test-change', 'password_confirmation' => 'different'])
+        $this->postJson('/reset-password', ['reset_id' => session('reset.id'), 'password' => 'test-change', 'password_confirmation' => 'different'])
             ->assertJsonValidationErrors('password_confirmation');
-        $this->postJson('/reset-password', ['password' => 'test-change', 'password_confirmation' => 'test-change'])
+        $this->postJson('/reset-password', ['reset_id' => session('reset.id'), 'password' => 'test-change', 'password_confirmation' => 'test-change'])
             ->assertJsonPath('redirect', route('home', ['auth' => 'done']));
         $this->assertTrue(Hash::check('test-change', $user->refresh()->password));
         $this->get($url)->assertRedirect(route('home', ['auth' => 'invalid']));
@@ -49,9 +49,22 @@ class PasswordTest extends TestCase
         $this->travel(61)->minutes();
 
         $this->get($url)->assertRedirect(route('home', ['auth' => 'invalid']));
-        $this->postJson('/reset-password', ['password' => 'test-change', 'password_confirmation' => 'test-change'])
+        $this->postJson('/reset-password', ['reset_id' => session('reset.id'), 'password' => 'test-change', 'password_confirmation' => 'test-change'])
             ->assertJsonPath('mode', 'invalid');
         $this->assertTrue(Hash::check('password', $user->refresh()->password));
+    }
+
+    public function test_a_reset_form_from_another_tab_cannot_change_the_wrong_account(): void
+    {
+        $first = User::factory()->create();
+        $second = User::factory()->create();
+        $this->get($this->link($first));
+        $id = session('reset.id');
+        $this->get($this->link($second));
+
+        $this->postJson('/reset-password', ['reset_id' => $id, 'password' => 'test-change', 'password_confirmation' => 'test-change'])
+            ->assertJsonPath('mode', 'invalid');
+        $this->assertTrue(Hash::check('password', $second->refresh()->password));
     }
 
     private function link(User $user): string
