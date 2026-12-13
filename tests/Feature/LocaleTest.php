@@ -13,7 +13,7 @@ class LocaleTest extends TestCase
     public function test_switch_preserves_page_and_recognizes_only_supported_languages(): void
     {
         $this->withoutVite()->get('/?lang[]=en')->assertOk()->assertSeeText('Ваш интернет.')->assertCookieMissing('locale');
-        $this->get('/?lang=en')->assertCookie('locale', 'en')->assertSeeText(['Your internet.', 'At a café', 'Create account']);
+        $this->get('/?lang=en')->assertCookie('locale', 'en')->assertSeeText(['Your internet.', 'Which IP is visible?', 'Without VPN', 'With VPN', 'Create account']);
         $this->withCookie('locale', 'en')->get('/privacy')->assertSeeText('Privacy policy');
         $this->get('/terms?lang=de')->assertSeeText('Terms of service')->assertCookieMissing('locale');
         $this->get('/download/android')->assertSeeText('Download for Android');

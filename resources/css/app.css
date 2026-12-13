@@ -3,7 +3,8 @@
 @import './components.css';
 @import './site.css';
 @import './legal.css';
-@import './stories.css';
+@import './motion.css';
+@import './route.css';
 
 @theme {
     --font-sans: 'Manrope Variable', sans-serif;

@@ -1,0 +1,134 @@
+.route-demo {
+    --signal: var(--accent);
+    --guide: #518483;
+    isolation: isolate;
+    position: relative;
+    padding: 32px 0 clamp(40px, 5vw, 72px);
+    border-bottom: 1px solid var(--stroke);
+}
+.route-demo:has([value="direct"]:checked) {
+    --signal: #91beff;
+    --guide: #536d90;
+}
+.route-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+.route-heading h2 {
+    font-size: clamp(32px, 3vw, 48px);
+    letter-spacing: -.045em;
+}
+.route-switch {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    min-width: 230px;
+    background: var(--surface);
+    border: 1px solid #ffffff24;
+    border-radius: 40px;
+    padding: 4px;
+    position: relative;
+    isolation: isolate;
+}
+.route-switch::before {
+    content: "";
+    background: var(--signal);
+    border-radius: 40px;
+    position: absolute;
+    inset: 4px auto 4px 4px;
+    width: calc(50% - 4px);
+    transform: translateX(100%);
+    transition: transform .33s cubic-bezier(.18,.75,.22,1), background-color .3s;
+    z-index: -1;
+}
+.route-switch:has([value="direct"]:checked)::before { transform: none; }
+.route-switch label { cursor: pointer; }
+.route-switch span {
+    display: block;
+    text-align: center;
+    border-radius: 40px;
+    font-weight: 720;
+    padding: 11px 16px;
+    color: #b7c3d1;
+    transition: color .25s;
+}
+.route-switch label:hover span { color: white; }
+.route-switch input:checked + span { color: #081c20; }
+.route-switch input:focus-visible + span { outline: 2px solid white; outline-offset: 4px; }
+
+.route-diagram {
+    color: var(--signal);
+    transition: color .45s;
+    margin: clamp(28px, 3vw, 42px) 0 32px;
+    position: relative;
+}
+.route-diagram::before {
+    content: "";
+    position: absolute;
+    inset: -10% 0 18%;
+    background: radial-gradient(circle, var(--guide) .8px, transparent 1px) center / 17px 17px;
+    mask-image: radial-gradient(ellipse, black, transparent 76%);
+    opacity: .42;
+    z-index: -1;
+}
+.route-art { width: 100%; display: block; }
+.route-contours {
+    color: var(--guide);
+    opacity: .27;
+    mask-image: linear-gradient(90deg, transparent, black 14% 86%, transparent);
+}
+.route-packets {
+    stroke-linecap: round;
+    stroke-dasharray: 1.5 18.5;
+    animation: transmit 1.8s linear infinite;
+}
+@keyframes transmit { to { stroke-dashoffset: -20; } }
+.route-relay, .route-direct { transition: opacity .4s, translate .45s; }
+.route-direct, .route-demo:has([value="direct"]:checked) .route-relay { opacity: 0; }
+.route-demo:has([value="direct"]:checked) .route-direct { opacity: 1; }
+.route-demo:has([value="direct"]:checked) .route-object.route-relay { translate: 0 24px; }
+.route-labels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 6px;
+    text-align: center;
+    font-size: clamp(16px, 1.4vw, 20px);
+    font-weight: 700;
+    color: var(--ink);
+}
+.route-labels span {
+    display: block;
+    margin-top: 6px;
+    font: 500 15px/1.45 ui-monospace, monospace;
+    color: var(--muted);
+}
+.route-labels div:last-child span { color: var(--signal); }
+.route-caption { display: grid; align-items: center; text-align: center; }
+.route-caption p { grid-area: 1 / 1; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.6; text-wrap: balance; color: #cbd6e3; }
+.route-caption small { display: block; margin-top: 9px; font-size: 13px; }
+.route-demo:not(:has([value="direct"]:checked)) .route-labels .via-direct,
+.route-demo:has([value="direct"]:checked) .route-labels .via-server { display: none; }
+.route-demo:not(:has([value="direct"]:checked)) .route-caption .via-direct,
+.route-demo:has([value="direct"]:checked) .route-caption .via-server { visibility: hidden; }
+@media (max-width: 850px) {
+    .route-object { scale: 1.23; }
+    .route-art { overflow: visible; }
+    .route-labels { margin-top: 16px; }
+}
+@media (max-width: 720px) {
+    .route-heading { flex-direction: column; text-align: center; }
+    .route-switch { font-size: 14px; min-width: 212px; }
+    .route-diagram { margin-block: 46px 24px; }
+    .route-object { scale: 1.4; }
+    .route-contours { transform: scaleY(1.45) translateY(-42px); stroke-width: 1.65; }
+    .route-packets { stroke-width: 8; }
+    .route-labels { font-size: clamp(12px, 3.4vw, 16px); margin-top: 22px; }
+    .route-labels span { font-size: clamp(11px, 3vw, 14px); }
+    .route-caption p { min-height: 3.2em; }
+}
+@media (max-width: 410px) {
+    .route-heading h2 { font-size: 27px; }
+    .route-labels span { letter-spacing: -.04em; }
+    .route-caption small { font-size: 12px; }
+}
