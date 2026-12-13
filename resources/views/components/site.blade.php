@@ -40,5 +40,6 @@
         </div>
     </header>
     <main id="content">{{ $slot }}</main>
+    <x-footer/>
 </body>
 </html>

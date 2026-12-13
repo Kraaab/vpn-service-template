@@ -13,4 +13,11 @@ class PublicPagesTest extends TestCase
         $response->assertOk()->assertSeeText(['Войти', 'Создать аккаунт', 'Частые вопросы'])
             ->assertSee('id="devices"', false)->assertDontSee('/ui-kit');
     }
+
+    public function test_both_footer_documents_disclose_their_example_status(): void
+    {
+        foreach (['/privacy', '/terms'] as $path) {
+            $this->withoutVite()->get($path)->assertOk()->assertSeeText(['Пример документа', 'На главную']);
+        }
+    }
 }
